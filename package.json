@@ -1,0 +1,48 @@
+{
+  "name": "dsh-tool-council",
+  "version": "0.1.0",
+  "description": "DeepSeek Harness plugin: a model-facing `council` tool that puts one question to several models on different providers at once, then reports where they agree and where they split",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "cordis",
+    "llm",
+    "council",
+    "ensemble",
+    "multi-model",
+    "consensus",
+    "agent-tool"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vinoth4v/dsh-tool-council.git"
+  },
+  "bugs": {
+    "url": "https://github.com/vinoth4v/dsh-tool-council/issues"
+  },
+  "homepage": "https://github.com/vinoth4v/dsh-tool-council#readme",
+  "author": "vinoth4v",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-llm": ">=0.1.0-rc.6",
+    "@deepseek-ai/dsh-tools": ">=0.1.0-rc.6"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

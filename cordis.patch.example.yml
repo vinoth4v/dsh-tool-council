@@ -1,0 +1,30 @@
+# Example loader entry for dsh-tool-council.
+# Copy this `insert` block into $DSH_HOME/profiles/<name>/cordis.patch.yml.
+#
+# Members are deliberately spread across different providers AND different
+# model families: two checkpoints of the same base model fail the same way, so
+# their agreement carries no information. Replace these routes with ones your
+# own settings.yaml actually configures.
+
+- insert:
+    - id: council
+      name: dsh-tool-council
+      config:
+        members:
+          - provider: google
+            model: gemini-3.6-flash
+          - provider: groq
+            model: openai/gpt-oss-120b
+          - provider: nvidia
+            model: z-ai/glm-5.2
+          - provider: openrouter
+            model: nvidia/nemotron-3-super-120b-a12b:free
+          - provider: mistral
+            model: devstral-medium-latest
+        # The chair is deliberately NOT one of the members, so it never grades
+        # its own answer.
+        synthesis:
+          provider: nvidia
+          model: minimaxai/minimax-m3
+        maxTokens: 2048
+        timeoutMs: 120000
